@@ -1,0 +1,28 @@
+// ruta: .github/ISSUE_TEMPLATE/bug_report.yml
+name: Bug report
+description: Reporta un problema
+labels: ["bug"]
+body:
+  - type: textarea
+    id: describe
+    attributes:
+      label: Descripción
+      description: ¿Qué sucede y qué se esperaba?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducir
+      value: |
+        1. 
+        2. 
+        3. 
+  - type: input
+    id: version
+    attributes:
+      label: Versiones (commit/branch)
+  - type: textarea
+    id: extra
+    attributes:
+      label: Info adicional (logs, capturas)

@@ -1,0 +1,28 @@
+// ruta: .github/ISSUE_TEMPLATE/feature_request.yml
+name: Feature request
+description: Solicita una mejora o nueva funcionalidad
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Resumen
+      description: ¿Qué problema soluciona?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Criterios de aceptación (Gherkin)
+      value: |
+        Dado ...
+        Cuando ...
+        Entonces ...
+  - type: textarea
+    id: risks
+    attributes:
+      label: Riesgos
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Métricas de éxito

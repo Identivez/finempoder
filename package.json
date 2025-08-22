@@ -1,0 +1,27 @@
+{
+  "name": "finempoder-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "fmt": "prettier --write .",
+    "lint": "eslint . --ext .ts,.tsx --max-warnings=0",
+    "test": "npm -w frontend run test",
+    "ci": "npm -w frontend ci:build",
+    "postinstall": "echo \"Workspaces instaladas\""
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.3.0",
+    "@commitlint/config-conventional": "^19.2.2",
+    "prettier": "^3.3.3",
+    "eslint": "^9.9.0"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  }
+}

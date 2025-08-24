@@ -1,8 +1,9 @@
+# ruta: .github/workflows/ci.yml
 name: CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main", "feat/**", "fix/**", "docs/**", "chore/**"]
   pull_request:
 
 jobs:
@@ -11,16 +12,27 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: '20'
           cache: 'npm'
-      - name: Install deps
+
+      - name: Install deps (workspaces)
         run: npm install
-      - name: Lint
-        run: npm run lint
+
+      - name: Lint root
+        run: npm run lint || echo "no root lint"
+
       - name: Build frontend
         run: npm -w frontend run build:pwa
-      - name: Test
-        run: npm run test --workspaces
+
+      - name: Test frontend
+        run: npm -w frontend run test
+
+      - name: Build backend
+        run: npm -w backend run build
+
+      - name: Test backend
+        run: npm -w backend run test

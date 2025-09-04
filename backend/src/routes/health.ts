@@ -1,0 +1,9 @@
+// ruta: backend/src/routes/health.ts
+import { Router } from 'express';
+const r = Router();
+
+r.get('/health', (_req, res) => {
+  res.json({ ok: true, ts: new Date().toISOString() });
+});
+
+export default r;

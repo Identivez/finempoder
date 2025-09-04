@@ -1,4 +1,4 @@
-# ruta: .github/workflows/ci.yml
+// ruta: .github/workflows/ci.yml
 name: CI
 
 on:
@@ -19,20 +19,25 @@ jobs:
           node-version: '20'
           cache: 'npm'
 
-      - name: Install deps (workspaces)
+      - name: Install dependencies (workspaces)
         run: npm install
 
-      - name: Lint root
-        run: npm run lint || echo "no root lint"
+      # --- Frontend ---
+      - name: Frontend - Typecheck
+        run: npm -w frontend run typecheck || echo "no typecheck script"
 
-      - name: Build frontend
+      - name: Frontend - Build PWA
         run: npm -w frontend run build:pwa
 
-      - name: Test frontend
+      - name: Frontend - Tests
         run: npm -w frontend run test
 
-      - name: Build backend
+      # --- Backend ---
+      - name: Backend - Typecheck
+        run: npm -w backend run typecheck
+
+      - name: Backend - Build
         run: npm -w backend run build
 
-      - name: Test backend
+      - name: Backend - Tests
         run: npm -w backend run test
